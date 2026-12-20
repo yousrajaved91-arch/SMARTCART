@@ -2,71 +2,119 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GreenNest – Online Store</title>
-<link rel="stylesheet" href="style.css">
+<title>PinkNest – Online Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--pink:#d6336c;--berry:#8f1d4a;--soft:#fde8f1;--bg:#fff7fa;--card:#fff;--line:#f8c8dc;--text:#3a1426;--muted:#85606f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pink:#f06595;--berry:#ffd0e2;--soft:#3a1a29;--bg:#1d1017;--card:#2a1620;--line:#5a2a40;--text:#fbe6ef;--muted:#d4a9bc;color-scheme:dark}}
+:root[data-theme="dark"]{--pink:#f06595;--berry:#ffd0e2;--soft:#3a1a29;--bg:#1d1017;--card:#2a1620;--line:#5a2a40;--text:#fbe6ef;--muted:#d4a9bc;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font:16px/1.6 "Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{text-decoration:none;color:inherit}
+header{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:14px 5%;background:var(--card);border-bottom:3px solid var(--line)}
+.logo{font-size:26px;font-weight:800;color:var(--berry)}
+.logo span{color:var(--pink)}
+nav a{display:inline-block;padding:8px 14px;border-radius:20px;font-weight:600;color:var(--berry)}
+nav a:hover{background:var(--soft);color:var(--pink)}
+.page{display:none}
+.page:target{display:block}
+body:not(:has(.page:target)) #home{display:block}
+.hero,.pagehead{background:#d6336c;color:#fff;text-align:center;padding:50px 20px}
+.hero h1{font-size:38px;margin-bottom:8px}
+.hero p{font-size:18px;color:#fde8f1}
+.pagehead{padding:34px 20px}
+.pagehead h1{font-size:32px}
+main{max-width:1000px;margin:0 auto;padding:40px 20px}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.option{display:block;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:34px 24px;text-align:center;transition:.2s}
+.option:hover{border-color:var(--pink);transform:translateY(-6px)}
+.option .icon{font-size:60px}
+.option h2{color:var(--berry);margin:8px 0 4px}
+.option p{color:var(--muted);margin-bottom:16px}
+.btn{display:inline-block;background:#d6336c;color:#fff;padding:10px 24px;border-radius:30px;font-weight:600}
+.btn:hover{background:#8f1d4a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+.pic{background:var(--soft);border-radius:12px;font-size:64px;padding:22px 0;margin-bottom:12px}
+.card h3{color:var(--berry);font-size:18px}
+.price{color:var(--pink);font-weight:700;font-size:18px}
+.price del{color:var(--muted);font-weight:400;font-size:14px}
+.tag{position:absolute;top:12px;left:12px;background:#d6336c;color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:20px}
+.tag.red{background:#c92a2a}
+.back{text-align:center;margin-top:34px}
+footer{text-align:center;padding:18px;background:#8f1d4a;color:#fbd5e5;font-size:14px}
+</style>
 </head>
 <body>
 
-<div id="site-header"></div>
+<header>
+  <a class="logo" href="#home">Pink<span>Nest</span></a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#new">New Arrivals</a>
+    <a href="#offers">Offers</a>
+  </nav>
+</header>
 
-<div class="hero">
-  <div class="wrap">
-    <div>
-      <small>New Season Collection</small>
-      <h1>Fresh finds for <em>every home</em></h1>
-      <p>Shop fashion, electronics, beauty, kitchen and grocery essentials at great prices, delivered to your door.</p>
-      <a class="btn gold" href="shop.html">Shop Now</a>
-      <a class="btn light" href="#offers">Special Offers</a>
+<section class="page" id="home">
+  <div class="hero">
+    <h1>Welcome to PinkNest</h1>
+    <p>Lovely things for you and your home. Pick an option below.</p>
+  </div>
+  <main>
+    <div class="options">
+      <a class="option" href="#products"><div class="icon">🛍️</div><h2>Products</h2><p>See all our products</p><span class="btn">View Products</span></a>
+      <a class="option" href="#new"><div class="icon">🆕</div><h2>New Arrivals</h2><p>Fresh items just added</p><span class="btn">See What’s New</span></a>
+      <a class="option" href="#offers"><div class="icon">🎁</div><h2>Special Offers</h2><p>Great deals and discounts</p><span class="btn">View Offers</span></a>
     </div>
-    <div class="art">🛍️🌿</div>
-  </div>
-</div>
-
-<div class="wrap">
-  <div class="perks">
-    <div class="perk">🚚 Free Delivery<span>On orders above Rs. 3,000</span></div>
-    <div class="perk">🔒 Secure Payment<span>Safe and easy checkout</span></div>
-    <div class="perk">↩️ Easy Returns<span>7 days return policy</span></div>
-    <div class="perk">💬 24/7 Support<span>We are here to help</span></div>
-  </div>
-</div>
-
-<section>
-  <div class="wrap">
-    <div class="title"><div><h2>Popular Categories</h2><p>Browse what customers love most</p></div><a class="btn small light" href="shop.html">View All</a></div>
-    <div class="cats" id="catList"></div>
-  </div>
+  </main>
 </section>
 
-<section class="alt">
-  <div class="wrap">
-    <div class="title"><div><h2>New Arrivals</h2><p>Just landed in our store</p></div><a class="btn small light" href="shop.html">See More</a></div>
-    <div class="products" id="newList"></div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="title"><div><h2>Best Sellers</h2><p>Our most loved products</p></div></div>
-    <div class="products" id="bestList"></div>
-  </div>
-</section>
-
-<section class="alt" id="offers">
-  <div class="wrap">
-    <div class="banner">
-      <div><h2>Special Offers: Up to 30% OFF</h2><p>Limited time deals. Use code <b>GREEN10</b> for an extra 10% off.</p></div>
-      <a class="btn" href="shop.html">Shop Now</a>
+<section class="page" id="products">
+  <div class="pagehead"><h1>Our Products</h1></div>
+  <main>
+    <div class="grid">
+      <div class="card"><div class="pic">👗</div><h3>Summer Dress</h3><p class="price">Rs. 2,499</p></div>
+      <div class="card"><div class="pic">🎧</div><h3>Headphones</h3><p class="price">Rs. 4,999</p></div>
+      <div class="card"><div class="pic">👜</div><h3>Handbag</h3><p class="price">Rs. 3,499</p></div>
+      <div class="card"><div class="pic">💄</div><h3>Lipstick Set</h3><p class="price">Rs. 1,299</p></div>
+      <div class="card"><div class="pic">👟</div><h3>Running Shoes</h3><p class="price">Rs. 4,299</p></div>
+      <div class="card"><div class="pic">⌚</div><h3>Smart Watch</h3><p class="price">Rs. 7,999</p></div>
     </div>
-    <div class="title" style="margin-top:34px"><div><h2>Offers For You</h2><p>Grab these deals before they are gone</p></div></div>
-    <div class="products" id="offerList"></div>
-  </div>
+    <p class="back"><a class="btn" href="#home">← Back to Home</a></p>
+  </main>
 </section>
 
-<div id="site-footer"></div>
+<section class="page" id="new">
+  <div class="pagehead"><h1>New Arrivals</h1></div>
+  <main>
+    <div class="grid">
+      <div class="card"><span class="tag">New</span><div class="pic">👒</div><h3>Summer Hat</h3><p class="price">Rs. 899</p></div>
+      <div class="card"><span class="tag">New</span><div class="pic">🧴</div><h3>Face Care Kit</h3><p class="price">Rs. 2,199</p></div>
+      <div class="card"><span class="tag">New</span><div class="pic">🍽️</div><h3>Dinner Set</h3><p class="price">Rs. 5,499</p></div>
+      <div class="card"><span class="tag">New</span><div class="pic">⚽</div><h3>Football</h3><p class="price">Rs. 1,599</p></div>
+    </div>
+    <p class="back"><a class="btn" href="#home">← Back to Home</a></p>
+  </main>
+</section>
 
-<script src="script.js"></script>
-<script>initHome();</script>
+<section class="page" id="offers">
+  <div class="pagehead"><h1>Special Offers</h1></div>
+  <main>
+    <div class="grid">
+      <div class="card"><span class="tag red">30% OFF</span><div class="pic">⌚</div><h3>Smart Watch</h3><p class="price">Rs. 7,999 <del>Rs. 10,999</del></p></div>
+      <div class="card"><span class="tag red">25% OFF</span><div class="pic">🍳</div><h3>Frying Pan</h3><p class="price">Rs. 1,899 <del>Rs. 2,399</del></p></div>
+      <div class="card"><span class="tag red">20% OFF</span><div class="pic">👟</div><h3>Running Shoes</h3><p class="price">Rs. 4,299 <del>Rs. 5,599</del></p></div>
+      <div class="card"><span class="tag red">22% OFF</span><div class="pic">🍵</div><h3>Green Tea</h3><p class="price">Rs. 699 <del>Rs. 899</del></p></div>
+    </div>
+    <p class="back"><a class="btn" href="#home">← Back to Home</a></p>
+  </main>
+</section>
+
+<footer>© 2026 PinkNest. All rights reserved.</footer>
+
 </body>
 </html>
